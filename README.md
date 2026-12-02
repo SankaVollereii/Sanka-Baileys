@@ -2,16 +2,16 @@
 
 <div align="center">
 
-<img src="https://files.catbox.moe/ibob7z.png" alt="Header Image" width="100%"/>
-
+<img src="https://files.catbox.moe/clzacq.jpg" alt="Header Image" width="100%"/>
+<!-- https://files.catbox.moe/ibob7z.png -->
 <br/>
 
 <!-- WhatsApp Links -->
 <p>
-  <a href="https://whatsapp.com/channel/0029Vb054T9C1FuLUKkFy236">
+  <a href="https://whatsapp.com/channel/0029VbBv5edGk1Fo8WbsAK1V">
     <img src="https://img.shields.io/badge/WhatsApp-Channel-brightgreen" alt="WA Channel"/>
   </a>
-  <a href="https://wa.me/6282375165100">
+  <a href="https://wa.me/message/PXN6UYNCVLO2L1">
     <img src="https://img.shields.io/badge/Owner-WA-green" alt="WA Owner"/>
   </a>
 </p>
@@ -234,7 +234,6 @@ WhatsApp provides a multi-device API that allows Baileys to be authenticated as 
 import makeWASocket from 'Sanka-Baileyss'
 
 const sanka = makeWASocket({
-    // can provide additional config here
     browser: Browsers.ubuntu('My App'),
     printQRInTerminal: true
 })
@@ -254,8 +253,7 @@ The phone number can't have `+` or `()` or `-`, only numbers, you must provide c
 import makeWASocket from 'Sanka-Baileyss'
 
 const sanka = makeWASocket({
-    // can provide additional config here
-    printQRInTerminal: false //need to be false
+    printQRInTerminal: false
 })
 
 if (!sanka.authState.creds.registered) {
