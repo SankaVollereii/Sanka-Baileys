@@ -12,33 +12,19 @@ export type NewsletterViewerMetadata = {
 }
 
 export type NewsletterMetadata = {
-  /** jid of newsletter */
   id: string
-  /** state of newsletter */
   state: NewsletterState
-  /** creation timestamp of newsletter */
   creation_time: number
-  /** name of newsletter */
   name: string
-  /** timestamp of last name modification of newsletter */
   nameTime: number
-  /** description of newsletter */
   description: string
-  /** timestamp of last description modification of newsletter */
   descriptionTime: number
-  /** invite code of newsletter */
   invite: string
-  /** direct path of picture */
   picture: string | null
-  /** direct path of picture preview (lower quality) */
   preview: string | null
-  /** reaction mode of newsletter */
   reaction_codes?: NewsletterReactionMode
-  /** subscribers count of newsletter */
   subscribers: number
-  /** verification state of newsletter */
   verification: NewsletterVerification
-  /** viewer metadata */
   viewer_metadata: NewsletterViewerMetadata
 }
 
@@ -52,7 +38,6 @@ export type ReactionModeUpdate = {
   }
 }
 
-/** only exists reaction mode update */
 export type NewsletterSettingsUpdate = ReactionModeUpdate
 
 export type NewsletterReaction = {
@@ -61,13 +46,9 @@ export type NewsletterReaction = {
 }
 
 export type NewsletterFetchedUpdate = {
-  /** id of message in newsletter, starts from 100 */
   server_id: string
-  /** count of views in this message */
   views?: number
-  /** reactions in this message */
   reactions: NewsletterReaction[]
-  /** the message, if you requested only updates, you will not receive message */
   message?: proto.IWebMessageInfo
 }
 

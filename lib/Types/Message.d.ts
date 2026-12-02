@@ -1,6 +1,3 @@
-/// <reference types="node" />
-/// <reference types="node" />
-/// <reference types="node" />
 import { AxiosRequestConfig } from 'axios';
 import type { Logger } from 'pino';
 import type { Readable } from 'stream';
@@ -27,7 +24,6 @@ export type WAMediaUpload = Buffer | {
 } | {
     stream: Readable;
 };
-/** Set of message types that are supported by the library */
 export type MessageType = keyof proto.Message;
 export type DownloadableMessage = {
     mediaKey?: Uint8Array | null;
@@ -54,22 +50,18 @@ export interface WAUrlInfo {
     originalThumbnailUrl?: string;
 }
 type Mentionable = {
-    /** list of jids that are mentioned in the accompanying text */
     mentions?: string[];
 };
 type Contextable = {
-    /** add contextInfo to the message */
     contextInfo?: proto.IContextInfo;
 };
 type ViewOnce = {
     viewOnce?: boolean;
 };
 type Buttonable = {
-    /** add buttons to the message  */
     buttons?: proto.Message.ButtonsMessage.IButton[];
 };
 type Templatable = {
-    /** add buttons to the message (conflicts with normal buttons)*/
     templateButtons?: proto.IHydratedTemplateButton[];
     footer?: string;
 };
@@ -77,11 +69,8 @@ type Editable = {
     edit?: WAMessageKey;
 };
 type Listable = {
-    /** Sections of the List */
     sections?: proto.Message.ListMessage.ISection[];
-    /** Title of a List Message only */
     title?: string;
-    /** Text of the bnutton on the list (required) */
     buttonText?: string;
 };
 type WithDimensions = {
@@ -92,7 +81,6 @@ export type PollMessageOptions = {
     name: string;
     selectableCount?: number;
     values: string[];
-    /** 32 byte message secret to encrypt poll selections */
     messageSecret?: Uint8Array;
 };
 type SharePhoneNumber = {
@@ -111,13 +99,10 @@ export type AnyMediaMessageContent = (({
     caption?: string;
     gifPlayback?: boolean;
     jpegThumbnail?: string;
-    /** if set to true, will send as a `video note` */
     ptv?: boolean;
 } & Mentionable & Contextable & Buttonable & Templatable & WithDimensions) | {
     audio: WAMediaUpload;
-    /** if set to true, will send as a `voice note` */
     ptt?: boolean;
-    /** optionally tell the duration of the audio */
     seconds?: number;
 } | ({
     sticker: WAMediaUpload;
@@ -167,51 +152,36 @@ export type AnyMessageContent = AnyRegularMessageContent | {
     forward: WAMessage;
     force?: boolean;
 } | {
-    /** Delete your message or anyone's message in a group (admin required) */
     delete: WAMessageKey;
 } | {
     disappearingMessagesInChat: boolean | number;
 };
 export type GroupMetadataParticipants = Pick<GroupMetadata, 'participants'>;
 type MinimalRelayOptions = {
-    /** override the message ID with a custom provided string */
     messageId?: string;
-    /** cached group metadata, use to prevent redundant requests to WA & speed up msg sending */
     cachedGroupMetadata?: (jid: string) => Promise<GroupMetadataParticipants | undefined>;
 };
 export type MessageRelayOptions = MinimalRelayOptions & {
-    /** only send to a specific participant; used when a message decryption fails for a single user */
     participant?: {
         jid: string;
         count: number;
     };
-    /** additional attributes to add to the WA binary node */
     additionalAttributes?: {
         [_: string]: string;
     };
     additionalNodes?: BinaryNode[];
-    /** should we use the devices cache, or fetch afresh from the server; default assumed to be "true" */
     useUserDevicesCache?: boolean;
-    /** jid list of participants for status@broadcast */
     statusJidList?: string[];
 };
 export type MiscMessageGenerationOptions = MinimalRelayOptions & {
-    /** optional, if you want to manually set the timestamp of the message */
     timestamp?: Date;
-    /** the message you want to quote */
     quoted?: WAMessage;
     additionalNodes?: BinaryNode[];
-    /** disappearing messages settings */
     ephemeralExpiration?: number | string;
-    /** timeout for media upload to WA server */
     mediaUploadTimeoutMs?: number;
-    /** jid list of participants for status@broadcast */
     statusJidList?: string[];
-    /** backgroundcolor for status */
     backgroundColor?: string;
-    /** font type for status */
     font?: number;
-    /** if it is broadcast */
     broadcast?: boolean;
 };
 export type MessageGenerationOptionsFromContent = MiscMessageGenerationOptions & {
@@ -232,24 +202,17 @@ export type MediaGenerationOptions = {
     logger?: Logger;
     mediaTypeOverride?: MediaType;
     upload: WAMediaUploadFunction;
-    /** cache media so it does not have to be uploaded again */
     mediaCache?: CacheStore;
     mediaUploadTimeoutMs?: number;
     options?: AxiosRequestConfig;
     backgroundColor?: string;
     font?: number;
-    /** The message is for newsletter? */
     newsletter?: boolean;
 };
 export type MessageContentGenerationOptions = MediaGenerationOptions & {
     getUrlInfo?: (text: string) => Promise<WAUrlInfo | undefined>;
 };
 export type MessageGenerationOptions = MessageContentGenerationOptions & MessageGenerationOptionsFromContent;
-/**
- * Type of message upsert
- * 1. notify => notify the user, this message was just received
- * 2. append => append the message to the chat history, no notification required
- */
 export type MessageUpsertType = 'append' | 'notify';
 export type MessageUserReceipt = proto.IUserReceipt;
 export type WAMessageUpdate = {

@@ -1,4 +1,3 @@
-/// <reference types="node" />
 export declare class BinaryInfo {
     protocolVersion: number;
     sequence: number;

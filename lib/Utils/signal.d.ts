@@ -16,10 +16,6 @@ export declare const xmppSignedPreKey: (key: SignedKeyPair) => BinaryNode;
 export declare const xmppPreKey: (pair: KeyPair, id: number) => BinaryNode;
 export declare const parseAndInjectE2ESessions: (node: BinaryNode, repository: SignalRepository) => Promise<void>;
 export declare const extractDeviceJids: (result: BinaryNode, myJid: string, excludeZeroDevices: boolean) => JidWithDevice[];
-/**
- * get the next N keys for upload or processing
- * @param count number of pre-keys to get or generate
- */
 export declare const getNextPreKeys: ({ creds, keys }: AuthenticationState, count: number) => Promise<{
     update: Partial<AuthenticationCreds>;
     preKeys: {
