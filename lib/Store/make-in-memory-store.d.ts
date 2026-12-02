@@ -51,26 +51,9 @@ declare const _default: (config: BaileysInMemoryStoreConfig) => {
     labels: ObjectRepository<Label>;
     labelAssociations: KeyedDB<LabelAssociation, string>;
     bind: (ev: BaileysEventEmitter) => void;
-    /** loads messages from the store, if not found -- uses the legacy connection */
     loadMessages: (jid: string, count: number, cursor: WAMessageCursor) => Promise<proto.IWebMessageInfo[]>;
-    /**
-     * Get all available labels for profile
-     *
-     * Keep in mind that the list is formed from predefined tags and tags
-     * that were "caught" during their editing.
-     */
     getLabels: () => ObjectRepository<Label>;
-    /**
-     * Get labels for chat
-     *
-     * @returns Label IDs
-     **/
     getChatLabels: (chatId: string) => LabelAssociation[];
-    /**
-     * Get labels for message
-     *
-     * @returns Label IDs
-     **/
     getMessageLabels: (messageId: string) => string[];
     loadMessage: (jid: string, id: string) => Promise<proto.IWebMessageInfo | undefined>;
     mostRecentMessage: (jid: string) => Promise<proto.IWebMessageInfo>;

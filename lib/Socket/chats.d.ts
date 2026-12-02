@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import { AxiosRequestConfig } from 'axios';
 import { KeyPair, SignedKeyPair, SocketConfig } from '../Types';
 export declare const makeRegistrationSocket: (config: SocketConfig) => {
@@ -73,9 +72,6 @@ export declare const makeRegistrationSocket: (config: SocketConfig) => {
     groupMetadata: (jid: string) => Promise<import("../Types").GroupMetadata>;
     groupCreate: (subject: string, participants: string[]) => Promise<import("../Types").GroupMetadata>;
     groupLeave: (id: string) => Promise<void>;
-    /** the network code of your mobile network
-     * @see {@link https://de.wikipedia.org/wiki/Mobile_Network_Code}
-     */
     groupUpdateSubject: (jid: string, subject: string) => Promise<void>;
     groupRequestParticipantsList: (jid: string) => Promise<{
         [key: string]: string;
@@ -184,27 +180,12 @@ export interface RegistrationData {
     backupToken: Buffer;
 }
 export interface RegistrationOptions {
-    /** your phone number */
     phoneNumber?: string;
-    /** the country code of your phone number */
     phoneNumberCountryCode: string;
-    /** your phone number without country code */
     phoneNumberNationalNumber: string;
-    /** the country code of your mobile network
-     * @see {@link https://de.wikipedia.org/wiki/Mobile_Country_Code}
-     */
     phoneNumberMobileCountryCode: string;
-    /** the network code of your mobile network
-     * @see {@link https://de.wikipedia.org/wiki/Mobile_Network_Code}
-     */
     phoneNumberMobileNetworkCode: string;
-    /**
-     * How to send the one time code
-     */
     method?: 'sms' | 'voice' | 'captcha';
-    /**
-     * The captcha code if it was requested
-     */
     captcha?: string;
 }
 export type RegistrationParams = RegistrationData & RegistrationOptions;
@@ -233,20 +214,11 @@ export declare function registrationParams(params: RegistrationParams): {
     token: string;
     fraud_checkpoint_code: string | undefined;
 };
-/**
- * Requests a registration code for the given phone number.
- */
 export declare function mobileRegisterCode(params: RegistrationParams, fetchOptions?: AxiosRequestConfig): Promise<ExistsResponse>;
 export declare function mobileRegisterExists(params: RegistrationParams, fetchOptions?: AxiosRequestConfig): Promise<ExistsResponse>;
-/**
- * Registers the phone number on whatsapp with the received OTP code.
- */
 export declare function mobileRegister(params: RegistrationParams & {
     code: string;
 }, fetchOptions?: AxiosRequestConfig): Promise<ExistsResponse>;
-/**
- * Encrypts the given string as AEAD aes-256-gcm with the public whatsapp key and a random keypair.
- */
 export declare function mobileRegisterEncrypt(data: string): string;
 export declare function mobileRegisterFetch(path: string, opts?: AxiosRequestConfig): Promise<ExistsResponse>;
 export interface ExistsResponse {
